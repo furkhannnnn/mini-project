@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OSM + Leaflet demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Leaflet CSS (CDN) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha512-somehash"
+    crossorigin=""
+  />
+
+  <style>
+    /* Give the map a visible height */
+    html, body { height: 100%; margin: 0; padding: 0; }
+    #map { width: 100%; height: 100vh; } /* full viewport height */
+    .attribution-note { position: absolute; right: 8px; bottom: 8px; font-size: 12px; background: rgba(255,255,255,0.8); padding: 4px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="attribution-note">Map: © OpenStreetMap contributors</div>
+
+  <!-- Leaflet JS (CDN) -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha512-somehash"
+    crossorigin=""
+  ></script>
+
+  <script>
+    // 1) create the map and set initial view [lat, lon], zoom
+    const map = L.map('map').setView([12.9716, 77.5946], 13); // example: Bangalore
+
+    // 2) add OSM tile layer (default tile server)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors',
+      detectRetina: true
+    }).addTo(map);
+
+    // 3) add a marker with popup
+    const marker = L.marker([12.9716, 77.5946]).addTo(map);
+    marker.bindPopup('<b>Hello!</b><br>This is a Leaflet + OSM demo.').openPopup();
+
+    // 4) optional: add a circle
+    L.circle([12.9716, 77.6046], { radius: 400, color: '#3388ff' }).addTo(map);
+
+    // 5) optional: add click to show coordinates
+    map.on('click', function(e) {
+      L.popup()
+        .setLatLng(e.latlng)
+        .setContent("Coordinates: " + e.latlng.lat.toFixed(5) + ", " + e.latlng.lng.toFixed(5))
+        .openOn(map);
+    });
+  </script>
+</body>
+</html>
